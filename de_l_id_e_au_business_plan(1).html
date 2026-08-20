@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De l'Idée au Business Plan - Max Owona | BOP</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f4ff',
+              100: '#e0e9fe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              800: '#1e40af',
+              900: '#0f172a',
+              accent: '#2563eb',
+              dark: '#0a0f1d'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Custom Scrollbars & Animations */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    
+    .slide-enter { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .math-font { font-family: 'Outfit', sans-serif; letter-spacing: 0.02em; }
+
+    /* PRINT STYLES FOR CLEAN PDF EXPORT WITH ALL IMAGES */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+      
+      header, footer#bottom-nav-bar, nav, #notes-panel, #overview-modal, #top-header, .no-print {
+        display: none !important;
+      }
+      
+      html, body {
+        background: white !important;
+        color: #0f172a !important;
+        overflow: visible !important;
+        height: auto !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      
+      main#main-area {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      
+      /* Hide single slide container during print */
+      #slide-container {
+        display: none !important;
+      }
+      
+      /* Show continuous multi-slide container during print */
+      #continuous-view-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      
+      .slide-card {
+        page-break-after: always !important;
+        page-break-inside: avoid !important;
+        break-after: page !important;
+        break-inside: avoid !important;
+        margin: 0 0 0 0 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        border-radius: 12px !important;
+        height: 98vh !important;
+        max-height: 98vh !important;
+        box-sizing: border-box !important;
+        padding: 2.5rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: hidden !important;
+        position: relative !important;
+      }
+
+      /* Force image display in PDF */
+      img {
+        max-width: 100% !important;
+        object-fit: cover !important;
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+
+      .relative {
+        position: relative !important;
+      }
+
+      .absolute {
+        position: absolute !important;
+      }
+
+      .bg-gradient-to-t, .bg-slate-900\/70, .bg-slate-900\/60, .bg-slate-900\/50, .bg-slate-900\/30 {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-800 font-sans h-full flex flex-col justify-between overflow-hidden select-none" id="main-body">
+
+  <!-- TOP HEADER / CONTROL BAR (Hidden in print mode) -->
+  <header id="top-header" class="bg-slate-900 border-b border-slate-800 px-6 py-3 flex items-center justify-between z-30 shrink-0 text-white no-print">
+    <div class="flex items-center gap-3">
+      <div class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold font-display uppercase tracking-wider">
+        DIGIT'ELLES 2026
+      </div>
+      <span class="text-slate-400 text-sm hidden md:inline">| Cliniques Entrepreneuriales & Soft Skills</span>
+    </div>
+
+    <!-- Right Quick Controls -->
+    <div class="flex items-center gap-2 md:gap-3">
+      <button id="toggle-view-mode-btn" onclick="toggleContinuousView()" class="flex items-center gap-1.5 bg-indigo-900/80 hover:bg-indigo-800 text-indigo-200 text-xs px-3 py-1.5 rounded-lg border border-indigo-700 transition" title="Basculer en vue document continu (PDF)">
+        <i class="fa-solid fa-file-pdf text-indigo-400"></i>
+        <span id="view-mode-text" class="hidden sm:inline">Vue Document (PDF)</span>
+      </button>
+
+      <button onclick="triggerPrint()" class="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg transition shadow-md" title="Imprimer ou enregistrer en PDF avec toutes les images">
+        <i class="fa-solid fa-print"></i>
+        <span class="hidden sm:inline">Imprimer / PDF</span>
+      </button>
+
+      <button id="toggle-notes-btn" onclick="toggleNotes()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition">
+        <i class="fa-solid fa-sticky-note text-amber-400"></i>
+        <span class="hidden sm:inline">Notes Formateur</span>
+        <span id="notes-badge" class="bg-amber-500/20 text-amber-300 text-[10px] px-1.5 py-0.5 rounded font-mono">OFF</span>
+      </button>
+
+      <button onclick="toggleOverviewModal()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-lg border border-slate-700 transition" title="Vue d'ensemble">
+        <i class="fa-solid fa-grid-2 text-blue-400"></i>
+        <span class="hidden sm:inline">Sommaire</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SLIDE DISPLAY AREA -->
+  <main id="main-area" class="flex-1 relative bg-slate-100 flex items-center justify-center p-4 md:p-8 overflow-y-auto">
+    
+    <!-- SINGLE SLIDE CONTAINER (Presentation Mode) -->
+    <div class="w-full max-w-6xl aspect-[16/9] min-h-[520px] max-h-[820px] bg-white rounded-2xl shadow-2xl border border-slate-200/80 flex flex-col justify-between relative overflow-hidden slide-enter slide-card" id="slide-container">
+      
+      <!-- SLIDE CONTENT DYNAMICALLY INJECTED HERE -->
+      <div id="slide-content" class="flex-1 p-8 md:p-12 overflow-y-auto">
+        <!-- Content inserted via JS -->
+      </div>
+
+      <!-- FOOTER STANDARDISE (Logo + Pagination) -->
+      <footer class="bg-slate-50 border-t border-slate-100 px-8 py-3.5 flex items-center justify-between shrink-0 z-20">
+        <!-- Partner / Project Branding -->
+        <div class="flex items-center gap-3">
+          <img src="Bissek & Partners Logo_B_023240.jpg" alt="Bissek Owona & Partners" class="h-8 object-contain" onerror="this.onerror=null; this.outerHTML='<div class=\'text-blue-900 font-bold font-display text-sm flex items-center gap-1.5\'><span class=\'bg-blue-900 text-white w-6 h-6 rounded flex items-center justify-center text-xs font-bold\'>B</span> Bissek Owona & Partners</div>';">
+          <span class="text-xs text-slate-400 hidden sm:inline">| APADES x Goethe-Institut</span>
+        </div>
+
+        <!-- Slide Counter -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400 font-display">
+            <span id="current-slide-num" class="text-blue-600 text-sm">1</span> / <span id="total-slide-num">11</span>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- CONTINUOUS DOCUMENT VIEW (Hidden by default, activated for PDF / Document reading & printing) -->
+    <div id="continuous-view-container" class="hidden w-full max-w-5xl space-y-8 py-6">
+      <!-- Continuous slides inserted by JS -->
+    </div>
+
+  </main>
+
+  <!-- SPEAKER NOTES PANEL (COLLAPSIBLE - Hidden in print) -->
+  <aside id="notes-panel" class="hidden bg-slate-900 border-t-2 border-amber-500 text-slate-200 px-6 py-4 transition-all duration-300 z-40 shrink-0 no-print">
+    <div class="max-w-6xl mx-auto flex items-start gap-4">
+      <div class="bg-amber-500/20 text-amber-400 p-2.5 rounded-lg shrink-0 mt-0.5">
+        <i class="fa-solid fa-lightbulb text-lg"></i>
+      </div>
+      <div class="flex-1">
+        <div class="flex items-center justify-between mb-1">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 font-display">Notes & Conseils de l'intervenant (Max Owona)</h4>
+          <span class="text-[11px] text-slate-400">Pressez 'N' pour masquer/afficher</span>
+        </div>
+        <p id="speaker-notes-text" class="text-sm text-slate-300 leading-relaxed font-sans">
+          <!-- Notes inserted dynamically -->
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NAVIGATION CONTROLS BAR (Hidden in print) -->
+  <footer id="bottom-nav-bar" class="bg-slate-900 border-t border-slate-800 px-6 py-3 flex items-center justify-between z-30 shrink-0 no-print">
+    <!-- Progress Indicator Bar -->
+    <div class="w-1/3 bg-slate-800 h-2 rounded-full overflow-hidden">
+      <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full w-0 transition-all duration-300"></div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" id="btn-prev" class="bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:hover:bg-slate-800 text-white text-xs px-4 py-2 rounded-lg font-medium border border-slate-700 flex items-center gap-2 transition">
+        <i class="fa-solid fa-chevron-left"></i> Précédent
+      </button>
+
+      <button onclick="nextSlide()" id="btn-next" class="bg-blue-600 hover:bg-blue-500 text-white text-xs px-5 py-2 rounded-lg font-semibold flex items-center gap-2 transition shadow-lg shadow-blue-600/30">
+        Suivant <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- SOMMAIRE / OVERVIEW MODAL -->
+  <div id="overview-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-6 no-print">
+    <div class="bg-slate-900 border border-slate-800 text-white rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold font-display text-white">Sommaire de la Présentation</h3>
+          <p class="text-xs text-slate-400">Cliquez sur une diapositive pour y accéder directement</p>
+        </div>
+        <button onclick="toggleOverviewModal()" class="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-800">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div id="overview-grid" class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 overflow-y-auto">
+        <!-- Grid thumbnails generated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fallback Image SVG Generator Data URI in case network/CORS blocks external image print
+    const svgFallback = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='%231e293b'/><g fill='%232563eb' opacity='0.8'><circle cx='300' cy='180' r='60'/><path d='M150 320 Q 300 240 450 320 Z'/></g><text x='300' y='360' fill='%23ffffff' font-family='sans-serif' font-size='18' font-weight='bold' text-anchor='middle'>DIGIT%27ELLES 2026</text></svg>";
+
+    // SLIDE DATA DATABASE
+    const slidesData = [
+      // SLIDE 1
+      {
+        id: 1,
+        title: "DE L'IDÉE AU BUSINESS PLAN",
+        subtitle: "Sélectionner son projet, évaluer sa faisabilité et planifier son exécution",
+        hasImage: true,
+        imageUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1000&auto=format&fit=crop",
+        imageAlt: "Jeune femme entrepreneure africaine au travail",
+        notes: "09h00 - 09h05 | Poser un cadre chaleureux et bienveillant. Rappeler l'objectif de la journée : repartir avec un outil très concret pour faire avancer le projet de chacune.",
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-full items-center">
+            <div class="md:col-span-7 flex flex-col justify-center">
+              <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold mb-4 w-fit border border-blue-100">
+                <i class="fa-solid fa-rocket"></i> Formation Cliniques Entrepreneuriales
+              </div>
+              <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold font-display text-slate-900 tracking-tight leading-tight mb-4">
+                De l'Idée au <span class="text-blue-600">Business Plan</span>
+              </h1>
+              <p class="text-slate-600 text-sm md:text-base leading-relaxed mb-6 font-medium">
+                Sélectionner son projet d'entreprise, évaluer sa faisabilité et planifier son exécution méthodique.
+              </p>
+
+              <div class="border-t border-slate-100 pt-6 grid grid-cols-2 gap-4 text-xs">
+                <div>
+                  <span class="text-slate-400 block mb-0.5 uppercase tracking-wider font-semibold">Intervenant</span>
+                  <span class="font-bold text-slate-800 text-sm">M. Max OWONA</span>
+                  <span class="block text-slate-500">Associé Gérant - BOP</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block mb-0.5 uppercase tracking-wider font-semibold">Programme</span>
+                  <span class="font-bold text-slate-800 text-sm">DIGIT'ELLES 2026</span>
+                  <span class="block text-slate-500">APADES x Goethe-Institut</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 1 Key Visual -->
+            <div class="md:col-span-5 relative h-full min-h-[220px] rounded-xl overflow-hidden shadow-lg border border-slate-100">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1000&auto=format&fit=crop" alt="Jeune femme noire entrepreneure" class="w-full h-full object-cover" crossorigin="anonymous" onerror="this.onerror=null; this.src=svgFallback;">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-4">
+                <p class="text-white text-xs font-medium">Autonomisation des Jeunes Filles par les Métiers du Numérique</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 2
+      {
+        id: 2,
+        title: "Objectifs de la Journée",
+        subtitle: "Ce que nous allons accomplir ensemble",
+        hasImage: false,
+        notes: "09h05 - 09h10 | Présenter la journée sous un angle très pragmatique. L'après-midi sera consacré aux travaux pratiques en direct sur leurs projets.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg">
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div>
+                  <h2 class="text-2xl font-bold font-display text-slate-900">Objectifs de la Journée</h2>
+                  <p class="text-xs text-slate-500">Renforcer vos capacités entrepreneuriales et personnelles</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
+              <div class="bg-slate-50 p-5 rounded-xl border border-slate-200/80 hover:border-blue-300 transition">
+                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mb-3 text-sm font-bold">
+                  01
+                </div>
+                <h3 class="font-bold text-slate-900 text-sm mb-2 font-display">Bascule de Posture</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Passer d'une attitude d'attente à la posture proactive d'une entrepreneure qui crée de la valeur.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 p-5 rounded-xl border border-slate-200/80 hover:border-blue-300 transition">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3 text-sm font-bold">
+                  02
+                </div>
+                <h3 class="font-bold text-slate-900 text-sm mb-2 font-display">Le Digital Accélérateur</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Comprendre comment utiliser le numérique pour booster l'organisation et la visibilité de tout projet.
+                </p>
+              </div>
+
+              <div class="bg-slate-50 p-5 rounded-xl border border-slate-200/80 hover:border-blue-300 transition">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3 text-sm font-bold">
+                  03
+                </div>
+                <h3 class="font-bold text-slate-900 text-sm mb-2 font-display">Business Plan BOP</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Maîtriser la structure complète d'un Business Plan rentable et structurer sa propre activité.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-blue-900 text-white p-4 rounded-xl flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-file-signature text-xl text-blue-300"></i>
+                <span class="text-xs font-medium">Livrable Final Réaliste : Repartir en fin de journée avec votre Business Plan structuré.</span>
+              </div>
+              <span class="bg-blue-800 text-blue-200 text-[10px] font-bold px-2.5 py-1 rounded">18 Août 2026</span>
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 3
+      {
+        id: 3,
+        title: "Icebreaker & Inspiration Locale",
+        subtitle: "Résoudre des problèmes réels dans son quartier",
+        hasImage: true,
+        imageUrl: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop",
+        imageAlt: "Échange de groupe dynamique",
+        notes: "09h10 - 09h25 | Tour de table interactif. Prendre 3 à 4 réponses. Faire comprendre qu'un business naît toujours de la résolution d'une frustration.",
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-full items-center">
+            <div class="md:col-span-7 flex flex-col justify-center">
+              <h2 class="text-2xl font-bold font-display text-slate-900 mb-2">Inspiration & Ancrage Local</h2>
+              <p class="text-xs text-slate-500 mb-6">Échange interactif : tour de table express (30 sec / participante)</p>
+
+              <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200/60">
+                  <div class="bg-blue-600 text-white p-2 rounded-lg text-xs mt-0.5"><i class="fa-solid fa-comments"></i></div>
+                  <div>
+                    <h4 class="text-xs font-bold text-slate-800">Échange Ouvert :</h4>
+                    <p class="text-xs text-slate-600">"Quel entrepreneur ou entrepreneuse vous inspire ? Quel problème précis cette personne a-t-elle résolu ?"</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 bg-blue-50/60 p-3.5 rounded-lg border border-blue-100">
+                  <div class="bg-amber-500 text-white p-2 rounded-lg text-xs mt-0.5 shrink-0"><i class="fa-solid fa-key"></i></div>
+                  <div>
+                    <h4 class="text-xs font-bold text-blue-900 mb-1">La Règle d'Or de l'Entrepreneure :</h4>
+                    <p class="text-xs text-blue-800 font-medium leading-relaxed">
+                      Entreprendre = Détecter un problème <i class="fa-solid fa-arrow-right text-[10px] text-blue-600 mx-1"></i> Proposer une solution <i class="fa-solid fa-arrow-right text-[10px] text-blue-600 mx-1"></i> Créer de la valeur <i class="fa-solid fa-arrow-right text-[10px] text-blue-600 mx-1"></i> Être rémunérée.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 Key Visual -->
+            <div class="md:col-span-5 relative h-full min-h-[220px] rounded-xl overflow-hidden shadow-md border border-slate-200">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop" alt="Équipe en échange" class="w-full h-full object-cover" crossorigin="anonymous" onerror="this.onerror=null; this.src=svgFallback;">
+              <div class="absolute inset-0 bg-slate-900/30 flex items-end p-4">
+                <span class="text-white text-xs font-semibold"><i class="fa-solid fa-lightbulb text-amber-300 mr-1.5"></i> Vos compétences répondent aux besoins de Yaoundé</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 4
+      {
+        id: 4,
+        title: "Changer de Posture & Démythifier",
+        subtitle: "De la chercheuse d'emploi à l'entrepreneure",
+        hasImage: true,
+        imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop",
+        imageAlt: "Collaboration et leadership",
+        notes: "09h25 - 09h35 | Déconstruire la peur de l'échec et le manque de capital. Insister sur le concept de frugalité : démarrer avec ce qu'on a.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl font-bold font-display text-slate-900">Bascule de Posture & Démythification</h2>
+              <p class="text-xs text-slate-500 mb-4">Déconstruire les freins psychologiques pour passer à l'action</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+              <!-- Comparison Box -->
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 font-display">
+                  <i class="fa-solid fa-right-left text-blue-600 mr-1.5"></i> Bascule de Posture
+                </h3>
+                <div class="space-y-2 text-xs">
+                  <div class="p-2 bg-white rounded border border-slate-200">
+                    <span class="font-bold text-red-600 block">Chercheuse d'emploi :</span>
+                    <span class="text-slate-600">Attentiste, cherche un salaire fixe, attend une directive.</span>
+                  </div>
+                  <div class="p-2 bg-blue-50 rounded border border-blue-200">
+                    <span class="font-bold text-blue-700 block">Entrepreneure Proactive :</span>
+                    <span class="text-blue-900">Prend l'initiative, résout un problème local, crée sa propre valeur.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Image Box -->
+              <div class="relative rounded-xl overflow-hidden border border-slate-200 shadow-sm min-h-[160px]">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop" alt="Jeunes femmes ambitieuses" class="w-full h-full object-cover" crossorigin="anonymous" onerror="this.onerror=null; this.src=svgFallback;">
+                <div class="absolute inset-0 bg-slate-900/60 p-4 flex flex-col justify-end text-white">
+                  <span class="text-amber-300 font-bold text-xs uppercase tracking-wider">Frugalité</span>
+                  <p class="text-xs">Chaque grande entreprise a commencé petite. Soyez fière de vos débuts.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Myths Grid -->
+            <div class="grid grid-cols-3 gap-3 text-center text-xs">
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <span class="font-bold text-slate-800 block mb-0.5">Mythe 1 : "Avoir des millions"</span>
+                <span class="text-blue-600 font-semibold">Réalité : Démarrage frugal</span>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <span class="font-bold text-slate-800 block mb-0.5">Mythe 2 : "Idée révolutionnaire"</span>
+                <span class="text-blue-600 font-semibold">Réalité : Répondre à un besoin</span>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <span class="font-bold text-slate-800 block mb-0.5">Mythe 3 : "L'échec est une honte"</span>
+                <span class="text-blue-600 font-semibold">Réalité : L'échec est une leçon</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 5
+      {
+        id: 5,
+        title: "Le Digital : Accélérateur Universel",
+        subtitle: "Le numérique au service de TOUS les projets",
+        hasImage: true,
+        imageUrl: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop",
+        imageAlt: "Utilisation des technologies digitales",
+        notes: "09h35 - 09h40 | Montrer que le numérique n'est pas réservé aux ingénieurs. C'est un outil d'accélération pour la gestion et la vente.",
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-full items-center">
+            <div class="md:col-span-7 flex flex-col justify-center">
+              <h2 class="text-2xl font-bold font-display text-slate-900 mb-1">Le Digital : L'Accélérateur Universel</h2>
+              <p class="text-xs text-slate-500 mb-5">Le numérique booste l'organisation et la visibilité de TOUS les métiers</p>
+
+              <div class="space-y-3">
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-start gap-3">
+                  <div class="bg-blue-600 text-white p-2.5 rounded-lg text-sm shrink-0"><i class="fa-solid fa-sliders"></i></div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-xs mb-1">1. Accélérateur d'Organisation & de Gestion</h4>
+                    <p class="text-xs text-slate-600">WhatsApp Business (catalogue), Google Drive (cloud & devis), Canva (visuels professionnels à 0 FCFA).</p>
+                  </div>
+                </div>
+
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-start gap-3">
+                  <div class="bg-indigo-600 text-white p-2.5 rounded-lg text-sm shrink-0"><i class="fa-solid fa-chart-line"></i></div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-xs mb-1">2. Accélérateur de Visibilité & Marketing</h4>
+                    <p class="text-xs text-slate-600">Vendre dans tout Yaoundé via Facebook, TikTok, Instagram sans payer de bail commercial physique.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5 Key Visual -->
+            <div class="md:col-span-5 relative h-full min-h-[220px] rounded-xl overflow-hidden shadow-md border border-slate-200">
+              <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1000&auto=format&fit=crop" alt="Technologies digitales" class="w-full h-full object-cover" crossorigin="anonymous" onerror="this.onerror=null; this.src=svgFallback;">
+              <div class="absolute inset-0 bg-slate-900/50 p-4 flex flex-col justify-end text-white">
+                <span class="font-bold text-xs">Votre smartphone = Votre premier bureau</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 6
+      {
+        id: 6,
+        title: "Le Business Plan : Définition & Esprit",
+        subtitle: "Un outil vivant de pilotage (Méthode BOP)",
+        hasImage: false,
+        notes: "09h40 - 09h55 | Expliquer les 3 fonctions clés du cabinet BOP : Communication, Planification, Pilotage. Insister sur la notion d'itération.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl font-bold font-display text-slate-900">Le Business Plan : Outil de Pilotage</h2>
+              <p class="text-xs text-slate-500 mb-4">Un processus d'analyse vivant pour guider l'action (Cabinet BOP)</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
+              <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200">
+                <div class="text-blue-600 text-lg mb-2"><i class="fa-solid fa-bullhorn"></i></div>
+                <h3 class="font-bold text-slate-900 text-xs mb-1 font-display">1. Communication</h3>
+                <p class="text-xs text-slate-600">Captiver l'attention, partager sa vision et convaincre partenaires, clients ou bailleurs de fonds.</p>
+              </div>
+
+              <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200">
+                <div class="text-indigo-600 text-lg mb-2"><i class="fa-solid fa-route"></i></div>
+                <h3 class="font-bold text-slate-900 text-xs mb-1 font-display">2. Planification</h3>
+                <p class="text-xs text-slate-600">Balisier son chemin, fixer des objectifs chiffrés et anticiper les risques dans un milieu incertain.</p>
+              </div>
+
+              <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                <div class="text-emerald-600 text-lg mb-2"><i class="fa-solid fa-compass"></i></div>
+                <h3 class="font-bold text-slate-900 text-xs mb-1 font-display">3. Pilotage & Contrôle</h3>
+                <p class="text-xs text-slate-600">Comparer le prévisionnel au réel pour évaluer la performance et ajuster l'action en temps réel.</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-900 text-white p-3.5 rounded-xl text-xs flex items-center justify-between">
+              <span><i class="fa-solid fa-arrows-rotate text-amber-400 mr-2"></i> <strong>Un Processus d'Itération :</strong> Le terrain permet d'ajuster le plan.</span>
+              <span class="text-slate-400 text-[11px]">Source : Cabinet BOP</span>
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 7
+      {
+        id: 7,
+        title: "Volet Stratégique : Analyse du Marché & Équipe",
+        subtitle: "Bâtir les fondations solides du projet",
+        hasImage: false,
+        notes: "09h55 - 10h20 | Expliquer l'auto-évaluation du porteur de projet et les 3 critères de recrutement : Motivation / Compétences / Coût.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl font-bold font-display text-slate-900">Volet Stratégique : Marché & Capital Humain</h2>
+              <p class="text-xs text-slate-500 mb-4">Évaluer ses ressources internes et son environnement immédiat</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto">
+              <!-- Auto-évaluation & Marché -->
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                <h3 class="font-bold text-slate-800 text-xs font-display flex items-center gap-2">
+                  <i class="fa-solid fa-user-check text-blue-600"></i> Auto-évaluation & Marché
+                </h3>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-500 mt-0.5"></i> <span><strong>Bilan Personnel :</strong> Compétences, motivations et objectifs.</span></li>
+                  <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-500 mt-0.5"></i> <span><strong>Analyse de Besoin :</strong> À quel besoin précis je réponds ?</span></li>
+                  <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-blue-500 mt-0.5"></i> <span><strong>Profil Client :</strong> Qui est ma cible et quels sont ses comportements ?</span></li>
+                </ul>
+              </div>
+
+              <!-- Capital Humain -->
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                <h3 class="font-bold text-slate-800 text-xs font-display flex items-center gap-2">
+                  <i class="fa-solid fa-users text-indigo-600"></i> Évaluation du Capital Humain
+                </h3>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-indigo-500 mt-0.5"></i> <span><strong>Structure :</strong> Se lancer seule ou s'associer (apport de compétences/ressources) ?</span></li>
+                  <li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-indigo-500 mt-0.5"></i> <span><strong>Recrutement :</strong> Trouver le bon équilibre pour chaque collaborateur :</span></li>
+                </ul>
+                <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] font-bold text-slate-700 bg-white p-2 rounded border border-slate-200">
+                  <span>1. Motivation</span>
+                  <span>2. Compétence</span>
+                  <span>3. Coût (Salaire)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-500 border-l-2 border-blue-600 pl-3 py-1">
+              "L'analyse du marché délimite la valeur de vos ventes potentielles dans votre zone géographique."
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 8
+      {
+        id: 8,
+        title: "Volet Stratégique : Offre & Exécution",
+        subtitle: "Clarifier son produit et son plan d'action",
+        hasImage: false,
+        notes: "10h20 - 10h40 | Définir clairement la proposition de valeur : le produit/service et son élément différenciateur.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl font-bold font-display text-slate-900">Proposition de Valeur & Stratégie</h2>
+              <p class="text-xs text-slate-500 mb-4">Définir l'offre et les axes de déploiement opérationnel</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="text-blue-600 mb-2"><i class="fa-solid fa-box-open text-xl"></i></div>
+                <h3 class="font-bold text-slate-900 text-xs mb-1.5 font-display">Proposition de Valeur</h3>
+                <p class="text-xs text-slate-600">Description claire du produit ou service et de ses caractéristiques distinctives (parcours client, expérience).</p>
+              </div>
+
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="text-indigo-600 mb-2"><i class="fa-solid fa-gears text-xl"></i></div>
+                <h3 class="font-bold text-slate-900 text-xs mb-1.5 font-display">Axes Stratégiques</h3>
+                <p class="text-xs text-slate-600">Stratégie marketing, canaux de vente, logistique, approvisionnement et acquisition de clients.</p>
+              </div>
+
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="text-emerald-600 mb-2"><i class="fa-solid fa-calendar-days text-xl"></i></div>
+                <h3 class="font-bold text-slate-900 text-xs mb-1.5 font-display">Le Chronogramme</h3>
+                <p class="text-xs text-slate-600">Planification dans le temps des différentes étapes du projet pour concrétiser la stratégie.</p>
+              </div>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 p-3 rounded-lg text-xs text-blue-900">
+              <i class="fa-solid fa-circle-info mr-1 text-blue-600"></i>
+              <strong>Astuce :</strong> Votre proposition de valeur doit expliquer en une sentence claire pourquoi le client choisit VOTRE solution.
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 9
+      {
+        id: 9,
+        title: "Volet Financier : L'Équation du Lancement",
+        subtitle: "Déterminer le besoin réel de financement initial",
+        hasImage: false,
+        notes: "10h40 - 11h00 | MOMENT CLÉ : Expliquer la formule I + FR. Insister fortement sur le Fonds de Roulement (FR) car beaucoup l'oublient.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl font-bold font-display text-slate-900">Volet Financier : L'Équation du Lancement</h2>
+              <p class="text-xs text-slate-500 mb-4">Calculer le financement nécessaire pour démarrer sereinement</p>
+            </div>
+
+            <!-- Main Formula Box -->
+            <div class="bg-slate-900 text-white p-6 rounded-2xl my-auto text-center shadow-lg border border-slate-800">
+              <span class="text-xs uppercase tracking-widest text-slate-400 font-bold block mb-2">Financement Initial Nécessaire</span>
+              <div class="text-3xl md:text-4xl font-extrabold text-amber-400 math-font mb-2">
+                Financement Initial = I + FR
+              </div>
+              <p class="text-xs text-slate-300">Investissement Initial (I) + Fonds de Roulement (FR)</p>
+            </div>
+
+            <!-- Break Down Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <h4 class="font-bold text-slate-800 text-xs mb-1 font-display">I = Investissement Initial</h4>
+                <p class="text-xs text-slate-600 mb-2">Acquisitions matérielles et équipements durables indispensables au Jour 1.</p>
+                <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-medium">Ex: Téléphone, ordinateur, matériel</span>
+              </div>
+
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <h4 class="font-bold text-slate-800 text-xs mb-1 font-display">FR = Fonds de Roulement</h4>
+                <p class="text-xs text-slate-600 mb-2">Anticipation des charges de fonctionnement sur les premiers mois avant le CA.</p>
+                <span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium">Ex: Connexion internet, transport, électricité</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 10
+      {
+        id: 10,
+        title: "Modèle Économique & Rentabilité",
+        subtitle: "Assurer la viabilité financière de l'entreprise",
+        hasImage: false,
+        notes: "11h00 - 11h15 | Expliquer le Seuil de Rentabilité (Point Mort) de manière très simple : le nombre de ventes à réaliser par mois pour ne pas être à perte.",
+        render: () => `
+          <div class="h-full flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl font-bold font-display text-slate-900">Modèle Économique & Rentabilité</h2>
+              <p class="text-xs text-slate-500 mb-4">Fixation des prix, chiffre d'affaires et point mort</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="text-blue-600 mb-2"><i class="fa-solid fa-coins text-xl"></i></div>
+                <h3 class="font-bold text-slate-800 text-xs mb-1 font-display">1. Fixation du Prix</h3>
+                <p class="text-xs text-slate-600">Prendre en compte les coûts de revient, la concurrence et la valeur perçue par le client.</p>
+              </div>
+
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="text-indigo-600 mb-2"><i class="fa-solid fa-chart-column text-xl"></i></div>
+                <h3 class="font-bold text-slate-800 text-xs mb-1 font-display">2. Compte de Résultat</h3>
+                <p class="text-xs text-slate-600">Tableaux financiers avec projections chiffrées sur le Chiffre d'Affaires (CA) et les bénéfices futurs.</p>
+              </div>
+
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="text-emerald-600 mb-2"><i class="fa-solid fa-scale-balanced text-xl"></i></div>
+                <h3 class="font-bold text-slate-800 text-xs mb-1 font-display">3. Le Point Mort</h3>
+                <p class="text-xs text-slate-600">Le niveau de ventes exact où l'entreprise couvre toutes ses charges (Seuil de rentabilité).</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-900 text-white p-3.5 rounded-xl text-xs flex items-center justify-between">
+              <span><i class="fa-solid fa-calculator text-amber-400 mr-2"></i> <strong>Chiffre d'Affaires (CA) - Charges Totales = Bénéfice Net</strong></span>
+              <span class="text-amber-400 font-bold">Objectif : Rentabilité</span>
+            </div>
+          </div>
+        `
+      },
+
+      // SLIDE 11
+      {
+        id: 11,
+        title: "Cliniques Entrepreneuriales",
+        subtitle: "Organisation des ateliers pratiques de l'après-midi",
+        hasImage: true,
+        imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1000&auto=format&fit=crop",
+        imageAlt: "Atelier de coaching de groupe",
+        notes: "11h15 - 11h30 | Expliquer l'organisation des cliniques individuelles et du travail de groupe de l'après-midi. Donner les consignes de rédaction.",
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-full items-center">
+            <div class="md:col-span-7 flex flex-col justify-center">
+              <h2 class="text-2xl font-bold font-display text-slate-900 mb-1">Cliniques Entrepreneuriales</h2>
+              <p class="text-xs text-slate-500 mb-5">Passer à la pratique sur votre projet personnel</p>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex items-start gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                  <div class="bg-blue-600 text-white p-2 rounded text-xs"><i class="fa-solid fa-user-gear"></i></div>
+                  <div>
+                    <h4 class="font-bold text-xs text-slate-800">1. Entretien Individuel (15 min)</h4>
+                    <p class="text-xs text-slate-600">Revue critique avec Max Owona : proposition de valeur et équation I + FR.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                  <div class="bg-indigo-600 text-white p-2 rounded text-xs"><i class="fa-solid fa-users-rectangle"></i></div>
+                  <div>
+                    <h4 class="font-bold text-xs text-slate-800">2. Relecture par les Pairs</h4>
+                    <p class="text-xs text-slate-600">Travail en petits groupes par filière : retours croisés et entraide.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-lg text-xs text-emerald-900 font-medium">
+                <i class="fa-solid fa-award text-emerald-600 mr-1.5"></i>
+                Livrable final : Votre Business Plan clarifié, révisé et prêt pour l'exécution !
+              </div>
+            </div>
+
+            <!-- Slide 11 Key Visual -->
+            <div class="md:col-span-5 relative h-full min-h-[220px] rounded-xl overflow-hidden shadow-md border border-slate-200">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1000&auto=format&fit=crop" alt="Atelier collaboratif" class="w-full h-full object-cover" crossorigin="anonymous" onerror="this.onerror=null; this.src=svgFallback;">
+              <div class="absolute inset-0 bg-slate-900/60 p-4 flex flex-col justify-end text-white">
+                <span class="font-bold text-xs">À vous de jouer !</span>
+                <span class="text-[11px] text-slate-300">Construisons ensemble votre avenir.</span>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // STATE VARIABLES
+    let currentSlideIndex = 0;
+    let showSpeakerNotes = false;
+    let isContinuousView = false;
+
+    // INITIALIZATION
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("total-slide-num").textContent = slidesData.length;
+      renderCurrentSlide();
+      buildOverviewGrid();
+
+      // Keyboard Controls
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") {
+          if (!isContinuousView) nextSlide();
+        } else if (e.key === "ArrowLeft") {
+          if (!isContinuousView) prevSlide();
+        } else if (e.key === "n" || e.key === "N") {
+          toggleNotes();
+        } else if (e.key === "o" || e.key === "O") {
+          toggleOverviewModal();
+        }
+      });
+
+      // Browser Print Event Handler
+      window.addEventListener('beforeprint', prepareForPrint);
+    });
+
+    function renderCurrentSlide() {
+      if (isContinuousView) return;
+
+      const slide = slidesData[currentSlideIndex];
+      const container = document.getElementById("slide-content");
+
+      // Slide Animation Reset
+      const wrapper = document.getElementById("slide-container");
+      wrapper.classList.remove("slide-enter");
+      void wrapper.offsetWidth; // Trigger reflow
+      wrapper.classList.add("slide-enter");
+
+      // Inject Content
+      container.innerHTML = slide.render();
+
+      // Update Pagination & Progress
+      document.getElementById("current-slide-num").textContent = slide.id;
+      const progressPercent = ((currentSlideIndex + 1) / slidesData.length) * 100;
+      document.getElementById("progress-bar").style.width = `${progressPercent}%`;
+
+      // Update Buttons State
+      document.getElementById("btn-prev").disabled = currentSlideIndex === 0;
+      const btnNext = document.getElementById("btn-next");
+      if (currentSlideIndex === slidesData.length - 1) {
+        btnNext.innerHTML = 'Terminer <i class="fa-solid fa-check"></i>';
+      } else {
+        btnNext.innerHTML = 'Suivant <i class="fa-solid fa-chevron-right"></i>';
+      }
+
+      // Update Speaker Notes
+      document.getElementById("speaker-notes-text").textContent = slide.notes;
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < slidesData.length - 1) {
+        currentSlideIndex++;
+        renderCurrentSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderCurrentSlide();
+      }
+    }
+
+    function goToSlide(index) {
+      if (isContinuousView) toggleContinuousView();
+      currentSlideIndex = index;
+      renderCurrentSlide();
+      const modal = document.getElementById("overview-modal");
+      if (!modal.classList.contains("hidden")) {
+        toggleOverviewModal();
+      }
+    }
+
+    function toggleNotes() {
+      showSpeakerNotes = !showSpeakerNotes;
+      const panel = document.getElementById("notes-panel");
+      const badge = document.getElementById("notes-badge");
+
+      if (showSpeakerNotes) {
+        panel.classList.remove("hidden");
+        badge.textContent = "ON";
+        badge.className = "bg-amber-500 text-slate-900 font-bold text-[10px] px-1.5 py-0.5 rounded";
+      } else {
+        panel.classList.add("hidden");
+        badge.textContent = "OFF";
+        badge.className = "bg-amber-500/20 text-amber-300 text-[10px] px-1.5 py-0.5 rounded font-mono";
+      }
+    }
+
+    function toggleOverviewModal() {
+      const modal = document.getElementById("overview-modal");
+      modal.classList.toggle("hidden");
+    }
+
+    // BUILD ALL SLIDES IN CONTINUOUS CONTAINER
+    function buildContinuousView() {
+      const continuousContainer = document.getElementById("continuous-view-container");
+      if (!continuousContainer) return;
+      continuousContainer.innerHTML = "";
+
+      slidesData.forEach((slide) => {
+        const card = document.createElement("div");
+        card.className = "w-full bg-white rounded-2xl shadow-md border border-slate-200/80 p-8 md:p-12 mb-8 slide-card relative flex flex-col justify-between min-h-[500px]";
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-6">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider font-display">Diapositive ${slide.id} / ${slidesData.length}</span>
+            <span class="text-xs text-slate-400 font-display">DIGIT'ELLES 2026 — BOP</span>
+          </div>
+          <div class="flex-1">${slide.render()}</div>
+          <div class="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+              <img src="Bissek & Partners Logo_B_023240.jpg" alt="Logo BOP" class="h-6 object-contain" onerror="this.onerror=null; this.outerHTML='<div class=\\'text-blue-900 font-bold font-display text-xs flex items-center gap-1.5\\'><span class=\\'bg-blue-900 text-white w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold\\'>B</span> Bissek Owona &amp; Partners</div>';">
+              <span>Bissek Owona & Partners</span>
+            </div>
+            <span>Support de Formation — DIGIT'ELLES</span>
+          </div>
+        `;
+        continuousContainer.appendChild(card);
+      });
+    }
+
+    // PREPARE ALL SLIDES FOR PRINT
+    function prepareForPrint() {
+      buildContinuousView();
+    }
+
+    // TRIGGER PRINT WITH AUTOMATIC PREPARATION
+    function triggerPrint() {
+      prepareForPrint();
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    // TOGGLE CONTINUOUS DOCUMENT VIEW FOR CLEAN READING
+    function toggleContinuousView() {
+      isContinuousView = !isContinuousView;
+
+      const singleContainer = document.getElementById("slide-container");
+      const continuousContainer = document.getElementById("continuous-view-container");
+      const bottomNav = document.getElementById("bottom-nav-bar");
+      const viewModeText = document.getElementById("view-mode-text");
+      const mainArea = document.getElementById("main-area");
+      const mainBody = document.getElementById("main-body");
+
+      if (isContinuousView) {
+        singleContainer.classList.add("hidden");
+        bottomNav.classList.add("hidden");
+        continuousContainer.classList.remove("hidden");
+        viewModeText.textContent = "Vue Présentation";
+        mainArea.classList.remove("items-center", "justify-center");
+        mainArea.classList.add("overflow-y-auto");
+        mainBody.classList.remove("overflow-hidden");
+
+        buildContinuousView();
+      } else {
+        continuousContainer.classList.add("hidden");
+        singleContainer.classList.remove("hidden");
+        bottomNav.classList.remove("hidden");
+        viewModeText.textContent = "Vue Document (PDF)";
+        mainArea.classList.add("items-center", "justify-center");
+        mainBody.classList.add("overflow-hidden");
+        renderCurrentSlide();
+      }
+    }
+
+    function buildOverviewGrid() {
+      const grid = document.getElementById("overview-grid");
+      grid.innerHTML = "";
+
+      slidesData.forEach((s, idx) => {
+        const item = document.createElement("div");
+        item.className = "bg-slate-800 border border-slate-700 hover:border-blue-500 p-3 rounded-xl cursor-pointer transition flex flex-col justify-between h-28";
+        item.onclick = () => goToSlide(idx);
+
+        item.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Diapo ${s.id}</span>
+            ${s.hasImage ? '<i class="fa-solid fa-image text-slate-500 text-xs"></i>' : ''}
+          </div>
+          <h5 class="text-xs font-bold text-white line-clamp-2">${s.title}</h5>
+          <span class="text-[10px] text-slate-400 truncate">${s.subtitle}</span>
+        `;
+        grid.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>
